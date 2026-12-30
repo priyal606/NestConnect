@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NestConnect – Residential Community Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js for Admin Analytics & jsPDF for Maintenance Receipts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="login-wrapper">
+    <div class="login-card">
+      <div class="brand-header">
+        <h1>🏢 NestConnect</h1>
+        <p>Residential Community & Society Management Portal</p>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-role">Select Role</label>
+          <select id="login-role" required>
+            <option value="resident">Resident</option>
+            <option value="admin">Society Administrator</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="resident-select-group">
+          <label for="login-resident">Select Demo Resident</label>
+          <select id="login-resident"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Demo Password</label>
+          <input type="password" id="login-password" value="demo123" required />
+          <small class="hint">Pre-filled for demo access (any non-empty password works)</small>
+        </div>
+
+        <p id="login-error" class="error-msg"></p>
+        <button type="submit" class="btn btn-primary btn-full">Login to Portal</button>
+      </form>
+
+      <div class="login-footer">
+        <button type="button" id="reset-demo-btn" class="btn-link">Reset Demo Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="app-shell" class="app-container hidden">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h2>🏢 NestConnect</h2>
+        <span id="role-badge" class="badge">Resident</span>
+      </div>
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <button id="theme-toggle" class="btn btn-secondary btn-full">🌙 Dark Mode</button>
+        <button id="logout-btn" class="btn btn-danger btn-full">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="topbar">
+        <h2 id="page-title">Dashboard</h2>
+        <div id="user-greeting" class="user-info"></div>
+      </header>
+
+      <div id="view-container" class="view-container"></div>
+    </main>
+  </div>
+
+  <!-- PAYMENT MODAL -->
+  <div id="payment-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Pay Maintenance Bill</h3>
+      <p id="modal-bill-details"></p>
+      <form id="payment-form">
+        <input type="hidden" id="pay-bill-id" />
+        <div class="form-group">
+          <label for="payment-method">Payment Method</label>
+          <select id="payment-method" required>
+            <option value="UPI">UPI</option>
+            <option value="Card">Credit / Debit Card</option>
+            <option value="Cash">Cash (Society Office)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="payment-ref">Transaction Reference / Note</label>
+          <input type="text" id="payment-ref" placeholder="e.g., UPI Ref #982341" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="close-modal-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
